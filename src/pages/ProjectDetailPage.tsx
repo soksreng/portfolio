@@ -1,0 +1,307 @@
+import { Link, useParams } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import Navbar from "../components/Navbar";
+import PageTransition from "../components/PageTransition";
+import Pill from "../components/Pill";
+import { getProjectBySlug } from "../data/projects";
+import { ArrowLeft, ArrowUpRight, Play, X } from "lucide-react";
+import { useState, useEffect, useMemo, useRef } from "react";
+
+export default function ProjectDetailPage() {
+  const { slug } = useParams();
+  const project = slug ? getProjectBySlug(slug) : undefined;
+
+  const [activeImage, setActiveImage] = useState<string | null>(null);
+
+  const images = useMemo(() => project?.media ?? [], [project]);
+  const [isTrainOpen, setIsTrainOpen] = useState(false);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const [dragLimit, setDragLimit] = useState(0);
+
+  useEffect(() => {
+    if (!isTrainOpen) return;
+    // wait a tick so DOM has sizes
+    const t = setTimeout(() => {
+      const track = trackRef.current;
+      const viewport = viewportRef.current;
+      if (!track || !viewport) return;
+
+      const maxDrag = Math.max(0, track.scrollWidth - viewport.clientWidth);
+      setDragLimit(maxDrag);
+    }, 0);
+
+    return () => clearTimeout(t);
+  }, [isTrainOpen, images.length]);
+
+  if (!project) {
+    return (
+      <div className="min-h-screen bg-[#0b0f17] text-white">
+        <Navbar />
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+          <p className="text-white/70">Project not found.</p>
+          <Link
+            to="/#projects"
+            className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 transition"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#0b0f17] text-white">
+      <Navbar />
+      <PageTransition>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <Link
+            to="/#projects"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-white transition"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to projects
+          </Link>
+
+          <div className="mt-6 grid lg:grid-cols-2 gap-8 items-start">
+            <div>
+              <p className="text-xs text-white/60">{project.tagline}</p>
+              <h1 className="mt-2 text-3xl sm:text-4xl font-semibold">
+                {project.name}
+              </h1>
+              <p className="mt-3 text-white/70">{project.description}</p>
+
+              <div className="mt-5 flex flex-wrap gap-2">
+                {project.stack.map((s) => (
+                  <Pill key={s}>{s}</Pill>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.repoUrl ? (
+                  <a
+                    href={project.repoUrl}
+                    target={project.repoUrl === "#" ? undefined : "_blank"}
+                    rel={project.repoUrl === "#" ? undefined : "noreferrer"}
+                    className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 transition active:scale-[0.98]"
+                  >
+                    Repo <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : null}
+                {project.liveUrl ? (
+                  <a
+                    href={project.liveUrl}
+                    target={project.liveUrl === "#" ? undefined : "_blank"}
+                    rel={project.liveUrl === "#" ? undefined : "noreferrer"}
+                    className="inline-flex items-center gap-2 rounded-2xl bg-white text-[#0b0f17] px-4 py-2.5 font-medium hover:opacity-90 transition active:scale-[0.98]"
+                  >
+                    Live <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                ) : null}
+              </div>
+
+              <div className="mt-8 grid gap-4">
+                {project.sections?.map((sec) => (
+                  <motion.div
+                    key={sec.title}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-20%" }}
+                    className="rounded-3xl border border-white/10 bg-white/5 p-6"
+                  >
+                    <h3 className="text-lg font-semibold">{sec.title}</h3>
+                    <ul className="mt-3 list-disc pl-5 text-white/75 space-y-2">
+                      {sec.body.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Gallery */}
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 ">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">Screenshots</h3>
+                <button
+                  type="button"
+                  onClick={() => setIsTrainOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 hover:-translate-y-[1px] transition active:scale-[0.98]"
+                >
+                  <Play className="h-4 w-4" />
+                  Slideshow
+                </button>
+              </div>
+
+              <div className="mt-4 grid sm:grid-cols-2 gap-3">
+                {(project.media ?? []).map((m) => (
+                  <motion.div
+                    key={m.src}
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f17]/30"
+                  >
+                    <img
+                      src={m.src}
+                      alt={m.alt}
+                      onClick={() => setActiveImage(m.src)}
+                      className="h-44 w-full object-cover hover:scale-[1.03] transition duration-300"
+                      loading="lazy"
+                      onError={(e) => {
+                        // fallback if image missing
+                        const el = e.currentTarget;
+                        el.style.display = "none";
+                        const parent = el.parentElement;
+                        if (parent) {
+                          parent.innerHTML =
+                            '<div class="p-4 text-sm text-white/60">Add image: <span class="text-white">' +
+                            m.src +
+                            "</span></div>";
+                        }
+                      }}
+                    />
+                  </motion.div>
+                ))}
+
+                {(project.media ?? []).length === 0 ? (
+                  <div className="rounded-2xl border border-white/10 bg-[#0b0f17]/30 p-4 text-sm text-white/60">
+                    Add screenshots in{" "}
+                    <span className="text-white">src/data/projects.ts</span>.
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            <AnimatePresence>
+              {activeImage && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center"
+                  onClick={() => setActiveImage(null)}
+                >
+                  <motion.div
+                    initial={{ scale: 0.9 }}
+                    animate={{ scale: 1 }}
+                    exit={{ scale: 0.9 }}
+                    transition={{ type: "spring", stiffness: 120 }}
+                    className="relative max-w-5xl w-full px-4"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
+                      onClick={() => setActiveImage(null)}
+                      className="absolute -top-10 right-4 text-white hover:scale-110 transition"
+                    >
+                      <X size={28} />
+                    </button>
+
+                    <img
+                      src={activeImage}
+                      alt="Zoomed screenshot"
+                      className="w-full max-h-[85vh] object-contain rounded-xl"
+                    />
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {isTrainOpen && images.length > 0 && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center"
+                  onClick={() => setIsTrainOpen(false)}
+                >
+                  <motion.div
+                    initial={{ y: 18, opacity: 0, scale: 0.98 }}
+                    animate={{ y: 0, opacity: 1, scale: 1 }}
+                    exit={{ y: 18, opacity: 0, scale: 0.98 }}
+                    transition={{ type: "spring", stiffness: 140, damping: 18 }}
+                    className="relative w-full max-w-6xl px-4"
+
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {/* header */}
+                    <div className="mb-3 flex items-center justify-between">
+                      <div className="text-sm text-white/70">
+                        Drag to explore screenshots
+                        <span className="ml-2 text-white/40 hidden sm:inline">
+                          (grab + move your mouse)
+                        </span>
+                      </div>
+
+                      <button
+                        onClick={() => setIsTrainOpen(false)}
+                        className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 transition"
+                      >
+                        <X className="h-5 w-5" />
+                      </button>
+                    </div>
+
+                    {/* viewport */}
+                    <div
+                      ref={viewportRef}
+                      className="rounded-3xl border border-white/10 bg-white/5 overflow-hidden"
+                    >
+                      {/* draggable track */}
+                      <motion.div
+                        ref={trackRef}
+                        className="flex gap-4 p-4 cursor-grab active:cursor-grabbing"
+                        drag="x"
+                        dragConstraints={{ left: -dragLimit, right: 0 }}
+                        dragElastic={0.08}
+                        whileTap={{ scale: 0.995 }}
+                      >
+                        {images.map((m) => (
+                          <motion.button
+                            key={m.src}
+                            type="button"
+                            className="group relative shrink-0 w-[70vw] sm:w-[420px] md:w-[520px] lg:w-[560px]"
+                            whileHover={{ y: -4 }}
+                            transition={{
+                              type: "spring",
+                              stiffness: 220,
+                              damping: 18,
+                            }}
+                            onClick={() => {
+                              // optional: reuse your zoom lightbox if you have it
+                              // setActiveImage(m.src);
+                            }}
+                          >
+                            <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/30">
+                              <img
+                                src={m.src}
+                                alt={m.alt}
+                                className="h-[52vh] sm:h-[56vh] w-full object-contain bg-black/20"
+                                draggable={false}
+                              />
+                            </div>
+
+                            <div className="mt-2 text-left">
+                              <p className="text-xs text-white/60">{m.alt}</p>
+                            </div>
+
+                            <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition shadow-[0_0_0_1px_rgba(255,255,255,0.15)]" />
+                          </motion.button>
+                        ))}
+                      </motion.div>
+                    </div>
+
+                    <p className="mt-3 text-xs text-white/50 text-center">
+                      Tip: You can also scroll horizontally with a trackpad.
+                    </p>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </PageTransition>
+    </div>
+  );
+}
