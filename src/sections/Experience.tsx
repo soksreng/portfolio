@@ -1,48 +1,90 @@
 import { motion } from "framer-motion";
+import { Briefcase, MapPin } from "lucide-react";
 import Section from "../components/Section";
 import Pill from "../components/Pill";
 import { experience } from "../data/experience";
 
 export default function Experience() {
   return (
-    <Section id="experience" eyebrow="Where I’ve worked" title="Experience">
-      <div className="grid gap-5">
-        {experience.map((job) => (
-          <motion.div
-            key={job.role + job.company}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-20%" }}
-            whileHover={{ y: -4 }}
-            transition={{ duration: 0.25 }}
-            className="rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8"
-          >
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-              <div>
-                <h3 className="text-lg font-semibold">{job.role}</h3>
-                <p className="text-white/70">
-                  {job.company}
-                  {job.location ? ` • ${job.location}` : ""}
-                </p>
-              </div>
-              <p className="text-sm text-white/60">{job.date}</p>
-            </div>
+    <Section
+      id="experience"
+      index="01"
+      eyebrow="Where I've worked, and what I shipped there."
+      title="Experience"
+    >
+      <div className="relative pl-6 sm:pl-8">
+        {/* timeline rail */}
+        <span className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/60 via-white/15 to-transparent" />
 
-            <ul className="mt-5 space-y-2 text-white/75 list-disc pl-5">
-              {job.points.map((b) => (
-                <li key={b}>{b}</li>
-              ))}
-            </ul>
+        <div className="grid gap-10">
+          {experience.map((job, i) => (
+            <motion.article
+              key={job.role + job.company}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-10%" }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="relative"
+            >
+              {/* timeline dot */}
+              <span
+                className={
+                  "absolute -left-6 sm:-left-8 top-1.5 grid h-[15px] w-[15px] place-items-center rounded-full border-2 " +
+                  (job.current
+                    ? "border-accent bg-accent/20"
+                    : "border-slate-600 bg-base")
+                }
+              >
+                {job.current ? (
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                ) : null}
+              </span>
 
-            {job.tags?.length ? (
-              <div className="mt-5 flex flex-wrap gap-2">
-                {job.tags.map((t) => (
-                  <Pill key={t}>{t}</Pill>
-                ))}
+              <div className="card p-6 sm:p-8">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-white">
+                      {job.role}{" "}
+                      <span className="text-accent">@ {job.company}</span>
+                    </h3>
+                    <p className="mt-1 flex items-center gap-3 text-sm text-slate-400">
+                      {job.location ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5" /> {job.location}
+                        </span>
+                      ) : null}
+                    </p>
+                  </div>
+                  <p className="shrink-0 font-mono text-xs text-slate-400">
+                    {job.date}
+                    {job.current ? (
+                      <span className="ml-2 rounded-md border border-accent/30 bg-accent/10 px-1.5 py-0.5 text-accent">
+                        current
+                      </span>
+                    ) : null}
+                  </p>
+                </div>
+
+                <ul className="mt-5 space-y-3">
+                  {job.points.map((p) => (
+                    <li key={p} className="flex gap-3 text-sm leading-relaxed text-slate-400">
+                      <Briefcase className="mt-1 h-3.5 w-3.5 shrink-0 text-accent/60" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {job.tags?.length ? (
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {job.tags.map((t) => (
+                      <Pill key={t}>{t}</Pill>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-          </motion.div>
-        ))}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </Section>
   );

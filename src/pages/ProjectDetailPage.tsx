@@ -4,7 +4,15 @@ import Navbar from "../components/Navbar";
 import PageTransition from "../components/PageTransition";
 import Pill from "../components/Pill";
 import { getProjectBySlug } from "../data/projects";
-import { ArrowLeft, ArrowUpRight, Play, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Github,
+  Play,
+  X,
+  CheckCircle2,
+  Lock,
+} from "lucide-react";
 import { useState, useEffect, useMemo, useRef } from "react";
 
 export default function ProjectDetailPage() {
@@ -12,7 +20,6 @@ export default function ProjectDetailPage() {
   const project = slug ? getProjectBySlug(slug) : undefined;
 
   const [activeImage, setActiveImage] = useState<string | null>(null);
-
   const images = useMemo(() => project?.media ?? [], [project]);
   const [isTrainOpen, setIsTrainOpen] = useState(false);
 
@@ -22,28 +29,24 @@ export default function ProjectDetailPage() {
 
   useEffect(() => {
     if (!isTrainOpen) return;
-    // wait a tick so DOM has sizes
     const t = setTimeout(() => {
       const track = trackRef.current;
       const viewport = viewportRef.current;
       if (!track || !viewport) return;
-
-      const maxDrag = Math.max(0, track.scrollWidth - viewport.clientWidth);
-      setDragLimit(maxDrag);
+      setDragLimit(Math.max(0, track.scrollWidth - viewport.clientWidth));
     }, 0);
-
     return () => clearTimeout(t);
   }, [isTrainOpen, images.length]);
 
   if (!project) {
     return (
-      <div className="min-h-screen bg-[#0b0f17] text-white">
+      <div className="min-h-screen bg-base text-slate-300">
         <Navbar />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
-          <p className="text-white/70">Project not found.</p>
+          <p className="text-slate-400">Project not found.</p>
           <Link
             to="/#projects"
-            className="mt-4 inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 transition"
+            className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 hover:border-accent/40 hover:text-white transition"
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </Link>
@@ -52,152 +55,198 @@ export default function ProjectDetailPage() {
     );
   }
 
+  const hasMedia = images.length > 0;
+
   return (
-    <div className="min-h-screen bg-[#0b0f17] text-white">
+    <div className="min-h-screen bg-base text-slate-300">
       <Navbar />
       <PageTransition>
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <Link
-            to="/#projects"
-            className="inline-flex items-center gap-2 text-white/70 hover:text-white transition"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back to projects
-          </Link>
+        <div className="relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-96 grid-bg" />
+          <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[110px]" />
 
-          <div className="mt-6 grid lg:grid-cols-2 gap-8 items-start">
-            <div>
-              <p className="text-xs text-white/60">{project.tagline}</p>
-              <h1 className="mt-2 text-3xl sm:text-4xl font-semibold">
-                {project.name}
-              </h1>
-              <p className="mt-3 text-white/70">{project.description}</p>
+          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <Link
+              to="/#projects"
+              className="inline-flex items-center gap-2 font-mono text-sm text-slate-400 hover:text-accent transition"
+            >
+              <ArrowLeft className="h-4 w-4" /> cd ../projects
+            </Link>
 
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <Pill key={s}>{s}</Pill>
-                ))}
-              </div>
+            <div
+              className={
+                "mt-8 grid gap-8 items-start " +
+                (hasMedia ? "lg:grid-cols-2" : "max-w-3xl")
+              }
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.timeline ? (
+                    <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-xs text-slate-400">
+                      {project.timeline}
+                    </span>
+                  ) : null}
+                  <p className="font-mono text-xs text-accent">
+                    {project.tagline}
+                  </p>
+                </div>
+                <h1 className="mt-3 font-display text-3xl sm:text-4xl font-bold text-white">
+                  {project.name}
+                </h1>
+                <p className="mt-4 leading-relaxed text-slate-400">
+                  {project.description}
+                </p>
 
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    target={project.repoUrl === "#" ? undefined : "_blank"}
-                    rel={project.repoUrl === "#" ? undefined : "noreferrer"}
-                    className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 transition active:scale-[0.98]"
-                  >
-                    Repo <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : null}
-                {project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    target={project.liveUrl === "#" ? undefined : "_blank"}
-                    rel={project.liveUrl === "#" ? undefined : "noreferrer"}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-white text-[#0b0f17] px-4 py-2.5 font-medium hover:opacity-90 transition active:scale-[0.98]"
-                  >
-                    Live <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                ) : null}
-              </div>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.stack.map((s) => (
+                    <Pill key={s}>{s}</Pill>
+                  ))}
+                </div>
 
-              <div className="mt-8 grid gap-4">
-                {project.sections?.map((sec) => (
-                  <motion.div
-                    key={sec.title}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-20%" }}
-                    className="rounded-3xl border border-white/10 bg-white/5 p-6"
-                  >
-                    <h3 className="text-lg font-semibold">{sec.title}</h3>
-                    <ul className="mt-3 list-disc pl-5 text-white/75 space-y-2">
-                      {sec.body.map((line) => (
-                        <li key={line}>{line}</li>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-slate-200 hover:border-accent/40 hover:text-white transition active:scale-[0.98]"
+                    >
+                      <Github className="h-4 w-4" /> View source
+                    </a>
+                  ) : null}
+                  {project.liveUrl && project.liveUrl !== "#" ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-xl bg-accent px-4 py-2.5 font-medium text-[#04211c] hover:brightness-110 transition active:scale-[0.98]"
+                    >
+                      Live demo <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  ) : null}
+                  {project.note ? (
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-slate-500">
+                      <Lock className="h-3.5 w-3.5" /> {project.note}
+                    </span>
+                  ) : null}
+                </div>
+
+                {project.highlights?.length ? (
+                  <div className="card mt-8 p-6">
+                    <h3 className="font-display text-lg font-semibold text-white">
+                      Highlights
+                    </h3>
+                    <ul className="mt-4 space-y-2.5">
+                      {project.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex gap-2.5 text-sm leading-relaxed text-slate-400"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent/70" />
+                          <span>{h}</span>
+                        </li>
                       ))}
                     </ul>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Gallery */}
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-5 ">
-              <div className="flex items-center justify-between">
-                <h3 className="text-lg font-semibold">Screenshots</h3>
-                <button
-                  type="button"
-                  onClick={() => setIsTrainOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5 hover:bg-white/10 hover:-translate-y-[1px] transition active:scale-[0.98]"
-                >
-                  <Play className="h-4 w-4" />
-                  Slideshow
-                </button>
-              </div>
-
-              <div className="mt-4 grid sm:grid-cols-2 gap-3">
-                {(project.media ?? []).map((m) => (
-                  <motion.div
-                    key={m.src}
-                    whileHover={{ scale: 1.02 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f17]/30"
-                  >
-                    <img
-                      src={m.src}
-                      alt={m.alt}
-                      onClick={() => setActiveImage(m.src)}
-                      className="h-44 w-full object-cover hover:scale-[1.03] transition duration-300"
-                      loading="lazy"
-                      onError={(e) => {
-                        // fallback if image missing
-                        const el = e.currentTarget;
-                        el.style.display = "none";
-                        const parent = el.parentElement;
-                        if (parent) {
-                          parent.innerHTML =
-                            '<div class="p-4 text-sm text-white/60">Add image: <span class="text-white">' +
-                            m.src +
-                            "</span></div>";
-                        }
-                      }}
-                    />
-                  </motion.div>
-                ))}
-
-                {(project.media ?? []).length === 0 ? (
-                  <div className="rounded-2xl border border-white/10 bg-[#0b0f17]/30 p-4 text-sm text-white/60">
-                    Add screenshots in{" "}
-                    <span className="text-white">src/data/projects.ts</span>.
                   </div>
                 ) : null}
+
+                <div className="mt-6 grid gap-4">
+                  {project.sections?.map((sec) => (
+                    <motion.div
+                      key={sec.title}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-15%" }}
+                      className="card p-6"
+                    >
+                      <h3 className="font-display text-lg font-semibold text-white">
+                        {sec.title}
+                      </h3>
+                      <ul className="mt-3 list-disc pl-5 space-y-2 text-sm leading-relaxed text-slate-400 marker:text-accent/60">
+                        {sec.body.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    </motion.div>
+                  ))}
+                </div>
               </div>
+
+              {/* Gallery */}
+              {hasMedia ? (
+                <div className="card p-5 lg:sticky lg:top-24">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-display text-lg font-semibold text-white">
+                      Screenshots
+                    </h3>
+                    <button
+                      type="button"
+                      onClick={() => setIsTrainOpen(true)}
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-sm hover:border-accent/40 hover:text-white transition active:scale-[0.98]"
+                    >
+                      <Play className="h-4 w-4 text-accent" />
+                      Slideshow
+                    </button>
+                  </div>
+
+                  <div className="mt-4 grid sm:grid-cols-2 gap-3">
+                    {images.map((m) => (
+                      <motion.div
+                        key={m.src}
+                        whileHover={{ scale: 1.02 }}
+                        transition={{ duration: 0.2 }}
+                        className="overflow-hidden rounded-xl border border-white/10 bg-base/40"
+                      >
+                        <img
+                          src={m.src}
+                          alt={m.alt}
+                          onClick={() => setActiveImage(m.src)}
+                          className="h-44 w-full cursor-zoom-in object-cover object-top hover:scale-[1.03] transition duration-300"
+                          loading="lazy"
+                          onError={(e) => {
+                            const el = e.currentTarget;
+                            el.style.display = "none";
+                            const parent = el.parentElement;
+                            if (parent) {
+                              parent.innerHTML =
+                                '<div class="p-4 text-sm text-slate-500">Add image: <span class="text-white">' +
+                                m.src +
+                                "</span></div>";
+                            }
+                          }}
+                        />
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
             </div>
 
+            {/* lightbox */}
             <AnimatePresence>
               {activeImage && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center"
+                  className="fixed inset-0 z-50 bg-black/85 backdrop-blur flex items-center justify-center"
                   onClick={() => setActiveImage(null)}
                 >
                   <motion.div
-                    initial={{ scale: 0.9 }}
+                    initial={{ scale: 0.92 }}
                     animate={{ scale: 1 }}
-                    exit={{ scale: 0.9 }}
-                    transition={{ type: "spring", stiffness: 120 }}
+                    exit={{ scale: 0.92 }}
+                    transition={{ type: "spring", stiffness: 140 }}
                     className="relative max-w-5xl w-full px-4"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
                       onClick={() => setActiveImage(null)}
-                      className="absolute -top-10 right-4 text-white hover:scale-110 transition"
+                      className="absolute -top-10 right-4 text-white hover:text-accent transition"
+                      aria-label="Close"
                     >
                       <X size={28} />
                     </button>
-
                     <img
                       src={activeImage}
                       alt="Zoomed screenshot"
@@ -208,13 +257,14 @@ export default function ProjectDetailPage() {
               )}
             </AnimatePresence>
 
+            {/* slideshow train */}
             <AnimatePresence>
               {isTrainOpen && images.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-50 bg-black/80 backdrop-blur flex items-center justify-center"
+                  className="fixed inset-0 z-50 bg-black/85 backdrop-blur flex items-center justify-center"
                   onClick={() => setIsTrainOpen(false)}
                 >
                   <motion.div
@@ -223,32 +273,25 @@ export default function ProjectDetailPage() {
                     exit={{ y: 18, opacity: 0, scale: 0.98 }}
                     transition={{ type: "spring", stiffness: 140, damping: 18 }}
                     className="relative w-full max-w-6xl px-4"
-
                     onClick={(e) => e.stopPropagation()}
                   >
-                    {/* header */}
                     <div className="mb-3 flex items-center justify-between">
-                      <div className="text-sm text-white/70">
-                        Drag to explore screenshots
-                        <span className="ml-2 text-white/40 hidden sm:inline">
-                          (grab + move your mouse)
-                        </span>
+                      <div className="font-mono text-sm text-slate-400">
+                        drag to explore →
                       </div>
-
                       <button
                         onClick={() => setIsTrainOpen(false)}
-                        className="rounded-xl border border-white/10 bg-white/5 p-2 hover:bg-white/10 transition"
+                        className="rounded-xl border border-white/10 bg-white/[0.04] p-2 hover:border-accent/40 hover:text-white transition"
+                        aria-label="Close slideshow"
                       >
                         <X className="h-5 w-5" />
                       </button>
                     </div>
 
-                    {/* viewport */}
                     <div
                       ref={viewportRef}
-                      className="rounded-3xl border border-white/10 bg-white/5 overflow-hidden"
+                      className="rounded-2xl border border-white/10 bg-surface/80 overflow-hidden"
                     >
-                      {/* draggable track */}
                       <motion.div
                         ref={trackRef}
                         className="flex gap-4 p-4 cursor-grab active:cursor-grabbing"
@@ -258,22 +301,11 @@ export default function ProjectDetailPage() {
                         whileTap={{ scale: 0.995 }}
                       >
                         {images.map((m) => (
-                          <motion.button
+                          <div
                             key={m.src}
-                            type="button"
                             className="group relative shrink-0 w-[70vw] sm:w-[420px] md:w-[520px] lg:w-[560px]"
-                            whileHover={{ y: -4 }}
-                            transition={{
-                              type: "spring",
-                              stiffness: 220,
-                              damping: 18,
-                            }}
-                            onClick={() => {
-                              // optional: reuse your zoom lightbox if you have it
-                              // setActiveImage(m.src);
-                            }}
                           >
-                            <div className="rounded-2xl overflow-hidden border border-white/10 bg-black/30">
+                            <div className="rounded-xl overflow-hidden border border-white/10 bg-black/30">
                               <img
                                 src={m.src}
                                 alt={m.alt}
@@ -281,20 +313,13 @@ export default function ProjectDetailPage() {
                                 draggable={false}
                               />
                             </div>
-
-                            <div className="mt-2 text-left">
-                              <p className="text-xs text-white/60">{m.alt}</p>
-                            </div>
-
-                            <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition shadow-[0_0_0_1px_rgba(255,255,255,0.15)]" />
-                          </motion.button>
+                            <p className="mt-2 font-mono text-xs text-slate-500">
+                              {m.alt}
+                            </p>
+                          </div>
                         ))}
                       </motion.div>
                     </div>
-
-                    <p className="mt-3 text-xs text-white/50 text-center">
-                      Tip: You can also scroll horizontally with a trackpad.
-                    </p>
                   </motion.div>
                 </motion.div>
               )}

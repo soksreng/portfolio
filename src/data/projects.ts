@@ -3,12 +3,12 @@ import type { ProjectItem } from "../types/portfolio";
 export const projects: ProjectItem[] = [
   {
     slug: "quickpay",
-    name: "QuickPay Mobile App",
-    tagline:
-      "Cross-platform fintech app with Plaid, QR payments, and visual budgeting",
+    name: "QuickPay",
+    tagline: "Cross-platform mobile financial app (iOS & Android)",
     description:
-      "A cross-platform mobile banking application built with React Native and Expo that allows users to securely link bank accounts, view real-time balances and transactions, manage favorites, generate QR payment requests, and track spending through an interactive visual budget system. Designed with a non-custodial architecture using Plaid, Clerk authentication, and Supabase backend.",
+      "A cross-platform mobile financial app featuring multi-account payment routing, QR-based peer payments, group expense tracking, and an interactive visual budgeting system. Integrates Plaid for secure bank linking, Stripe for payments, Clerk for authentication, and Supabase for real-time backend services — built on a non-custodial architecture where transactions execute directly from users' linked bank accounts.",
     timeline: "2025",
+    featured: true,
     stack: [
       "React Native",
       "Expo",
@@ -22,78 +22,35 @@ export const projects: ProjectItem[] = [
       "Jest",
     ],
     highlights: [
-      "Cross-platform support for iOS and Android using Expo",
+      "Multi-account payment routing with QR-based peer payments",
+      "Non-custodial architecture: payments execute directly from linked bank accounts, improving security, privacy, and regulatory compliance",
+      "Plaid integration for bank linking, balances, and transactions",
+      "Group expense tracking and split payments",
+      "Interactive visual budgeting system with real-time calculations",
       "Secure authentication with Clerk (email/password + Google OAuth)",
-      "Plaid integration for bank account linking, balances, and transactions",
-      "Non-custodial design: payments execute directly from linked bank accounts",
-      "QR code generation for payment requests and scanning",
-      "Interactive visual budgeting interface with real-time calculations",
       "Session-based user sync between Clerk and Supabase",
-      "Extensive unit and integration testing (14 tests total)",
+      "Unit and integration test coverage across auth and data flows",
     ],
-    repoUrl: "https://github.com/yourusername/QuickPay-MobileApp",
-    liveUrl: "#",
+    repoUrl: "https://github.com/soksreng/QuickPay-MobileApp",
     media: [
-      {
-        src: "/images/quickpay2.jpg",
-        alt: "Home Page",
-      },
+      { src: "/images/quickpay2.jpg", alt: "Home Page" },
       {
         src: "/images/quickpay1.jpg",
         alt: "Signup and Sign in pages with Clerk authentication",
       },
-      {
-        src: "/images/quickpay11.jpg",
-        alt: "Bank account linking with Plaid",
-      },
-      {
-        src: "/images/quickpay3.jpg",
-        alt: "Request Payment ",
-      },
-      {
-        src: "/images/quickpay4.jpg",
-        alt: "Request Payment - QR Code generated",
-      },
-      {
-        src: "/images/quickpay5.jpg",
-        alt: "Visual Budgeting Interface",
-      },
-      {
-        src: "/images/quickpay6.jpg",
-        alt: "Add Budget Category",
-      },
-      {
-        src: "/images/quickpay7.jpg",
-        alt: "Budget Category Details",
-      },
-      {
-        src: "/images/quickpay8.jpg",
-        alt: "Add Favorite Contact",
-      },
-      {
-        src: "/images/quickpay9.jpg",
-        alt: "Send Payment to Favorite",
-      },
-      {
-        src: "/images/quickpay10.jpg",
-        alt: "Payment Confirmation",
-      },
-      {
-        src: "/images/quickpay12.jpg",
-        alt: "Split Payment Interface",
-      },
-      {
-        src: "/images/quickpay13.jpg",
-        alt: "Spit Status",
-      },
-      {
-        src: "/images/quickpay14.jpg",
-        alt: "Profile Page",
-      },
-      {
-        src: "/images/quickpay15.jpg",
-        alt: "My Profile Page",
-      },
+      { src: "/images/quickpay11.jpg", alt: "Bank account linking with Plaid" },
+      { src: "/images/quickpay3.jpg", alt: "Request Payment" },
+      { src: "/images/quickpay4.jpg", alt: "Request Payment - QR Code generated" },
+      { src: "/images/quickpay5.jpg", alt: "Visual Budgeting Interface" },
+      { src: "/images/quickpay6.jpg", alt: "Add Budget Category" },
+      { src: "/images/quickpay7.jpg", alt: "Budget Category Details" },
+      { src: "/images/quickpay8.jpg", alt: "Add Favorite Contact" },
+      { src: "/images/quickpay9.jpg", alt: "Send Payment to Favorite" },
+      { src: "/images/quickpay10.jpg", alt: "Payment Confirmation" },
+      { src: "/images/quickpay12.jpg", alt: "Split Payment Interface" },
+      { src: "/images/quickpay13.jpg", alt: "Split Status" },
+      { src: "/images/quickpay14.jpg", alt: "Profile Page" },
+      { src: "/images/quickpay15.jpg", alt: "My Profile Page" },
     ],
     sections: [
       {
@@ -101,9 +58,9 @@ export const projects: ProjectItem[] = [
         body: [
           "Secure user authentication using Clerk with multi-step signup flow.",
           "Bank account linking through Plaid with real-time balance and transaction syncing.",
-          "Transaction management with filtering, categorization, and pending/completed states.",
+          "Multi-account payment routing and QR-based peer payments.",
+          "Group expense tracking with split payments between contacts.",
           "Favorites system for quick transfers to frequently used contacts.",
-          "QR code generation for payment requests and scanning.",
         ],
       },
       {
@@ -118,6 +75,7 @@ export const projects: ProjectItem[] = [
       {
         title: "Architecture & backend",
         body: [
+          "Non-custodial payment architecture — transactions execute directly from users' linked bank accounts.",
           "Supabase PostgreSQL database with Row Level Security policies.",
           "Edge Functions (Deno) for Plaid token exchange, transaction fetching, and transfers.",
           "Clerk webhook integration for syncing authenticated users to Supabase.",
@@ -133,14 +91,53 @@ export const projects: ProjectItem[] = [
           "Manual and automated testing to ensure financial data accuracy.",
         ],
       },
+    ],
+  },
+
+  {
+    slug: "ai-content-pipeline",
+    name: "AI Content Pipeline",
+    tagline: "Legal news → multilingual avatar videos, fully automated",
+    description:
+      "An automated content pipeline built at Brooks Law in Python that scrapes legal news, generates multilingual scripts via the Gemini and Claude APIs, routes drafts to Slack for human approval, then produces finished avatar videos through HeyGen and ElevenLabs — turning a multi-hour manual workflow into a scheduled, hands-off system.",
+    timeline: "2026",
+    featured: true,
+    note: "Built at Brooks Law — internal tool, code is private.",
+    stack: [
+      "Python",
+      "FastAPI",
+      "APScheduler",
+      "SQLite",
+      "Gemini API",
+      "Claude API",
+      "Slack API",
+      "HeyGen",
+      "ElevenLabs",
+    ],
+    highlights: [
+      "Scheduled scraping of legal news sources with APScheduler",
+      "Multilingual script generation via Gemini and Claude APIs",
+      "Human-in-the-loop approval flow routed through Slack",
+      "Automated avatar video production with HeyGen + ElevenLabs voiceovers",
+      "FastAPI service layer with SQLite persistence for pipeline state",
+    ],
+    sections: [
       {
-        title: "Future improvements",
+        title: "How it works",
         body: [
-          "Money transfer execution and split payments (UI partially implemented).",
-          "Spending analytics and visual insights.",
-          "Real-time notifications for transactions.",
-          "Receipt scanning with OCR support.",
-          "Multi-currency and international support.",
+          "A scheduler scrapes configured legal news sources on a recurring cadence.",
+          "New articles are summarized and rewritten into video scripts in multiple languages using LLM APIs.",
+          "Draft scripts are posted to a Slack channel where staff approve, edit, or reject them.",
+          "Approved scripts are sent to HeyGen for avatar video generation with ElevenLabs voiceovers.",
+          "Pipeline state (articles, scripts, approvals, renders) is tracked in SQLite behind a FastAPI service.",
+        ],
+      },
+      {
+        title: "Why it matters",
+        body: [
+          "Replaced a manual research-write-record workflow with an automated pipeline.",
+          "Human approval stays in the loop, so quality control is kept without the busywork.",
+          "Multilingual output lets the firm reach clients in their own language at no extra effort.",
         ],
       },
     ],
@@ -151,7 +148,7 @@ export const projects: ProjectItem[] = [
     name: "Event Ticketing REST API",
     tagline: "JWT auth, roles, bookings, QR validation, email confirmations",
     description:
-      "A RESTful Node.js + Express API for managing events and ticket bookings. Includes JWT authentication, role-based access control (user/admin), seat availability checks, QR code generation/validation, and booking confirmation emails using Nodemailer. Tested with Postman and Thunder Client.",
+      "A RESTful Node.js + Express API for managing events and ticket bookings. Includes JWT authentication, role-based access control (user/admin), seat availability checks, QR code generation and validation, and booking confirmation emails via Nodemailer. Deployed on Render with Postman-tested endpoints.",
     timeline: "2025",
     stack: [
       "Node.js",
@@ -162,19 +159,18 @@ export const projects: ProjectItem[] = [
       "bcryptjs",
       "Nodemailer",
       "qrcode",
+      "Render",
       "Postman",
-      "Thunder Client",
     ],
     highlights: [
       "JWT login + role-based access control (user/admin)",
       "Admin CRUD for events + dashboard of bookings",
       "Seat availability validation during booking",
       "QR code ticket generation + public validation endpoint",
-      "Email confirmations via Nodemailer (Gmail App Password)",
-      "Smart 404 responses (HTML vs JSON)",
+      "Email confirmations via Nodemailer",
+      "Deployed on Render with Postman-tested endpoints",
     ],
     repoUrl: "https://github.com/soksreng/event-ticketing-api",
-    liveUrl: "#",
     media: [
       {
         src: "/images/event-ticketing.png",
@@ -217,74 +213,11 @@ export const projects: ProjectItem[] = [
   },
 
   {
-    slug: "blog-application",
-    name: "Blog Application",
-    tagline: "PHP blog with authentication, categories, and admin CRUD",
-    description:
-      "A full-stack PHP blog application that allows users to browse posts, search content, filter by category, and authenticate through a session-based login system. Built to practice backend fundamentals such as routing, CRUD operations, and database integration using PHP and MySQL.",
-    timeline: "2024",
-    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Apache (XAMPP)"],
-    highlights: [
-      "Session-based authentication (sign up, sign in, logout)",
-      "Search and category-based post filtering",
-      "Admin dashboard with full CRUD for posts, users, and categories",
-      "Reusable layout components using PHP includes",
-    ],
-    repoUrl: "https://github.com/soksreng/Blog-application",
-    liveUrl: "#",
-    media: [
-      { src: "/images/blog.png", alt: "Home Page" },
-      { src: "/images/blog_signup.png", alt: "Sign Up & Sign I" },
-      { src: "/images/blog_1.png", alt: "Manage Categories " },
-      { src: "/images/blog_user.png", alt: "Manage User" },
-      { src: "/images/blog_user1.png", alt: "Add user" },
-      { src: "/images/blog_post.png", alt: "Add post" },
-    ],
-    sections: [
-      {
-        title: "User features",
-        body: [
-          "View all blog posts on the homepage.",
-          "Search posts by keyword and filter by category.",
-          "Read full blog posts with detailed content pages.",
-          "Sign up and sign in using session-based authentication.",
-        ],
-      },
-      {
-        title: "Admin functionality",
-        body: [
-          "Create, edit, and delete blog posts.",
-          "Manage users and blog categories.",
-          "Simple admin dashboard for content management.",
-        ],
-      },
-      {
-        title: "What I learned",
-        body: [
-          "How to structure a PHP project with reusable components.",
-          "Working with MySQL for relational data (users, posts, categories).",
-          "Handling authentication and access control using PHP sessions.",
-          "Implementing CRUD features without relying on frameworks.",
-        ],
-      },
-      {
-        title: "Future improvements",
-        body: [
-          "Add password hashing and stronger input validation.",
-          "Support image uploads for blog posts.",
-          "Implement pagination for large post lists.",
-          "Refactor the project into an MVC-style architecture.",
-        ],
-      },
-    ],
-  },
-
-  {
     slug: "weather-forecast-app",
     name: "Weather Forecast App",
     tagline: "Location-based weather + city search with React Query caching",
     description:
-      "A modern, responsive weather app built with React and Tailwind that shows current conditions and a 5-timepoint forecast using the OpenWeatherMap API. Users can auto-detect their location (with permission) or search any city worldwide, with accurate local time conversion and cached results for faster performance.",
+      "A modern, responsive weather app built with React and Tailwind that shows current conditions and a 5-timepoint forecast using the OpenWeatherMap API. Users can auto-detect their location or search any city worldwide, with accurate local time conversion and cached results for faster performance.",
     timeline: "2025",
     stack: [
       "React",
@@ -292,18 +225,15 @@ export const projects: ProjectItem[] = [
       "Tailwind CSS",
       "OpenWeatherMap API",
       "TanStack React Query",
-      "React Icons",
     ],
     highlights: [
-      "Auto-detect user location using the browser Geolocation API (with permission)",
-      "Search weather by city name with friendly “city not found” handling",
-      "Displays detailed current weather: temperature, humidity, pressure, etc.",
+      "Auto-detect user location using the browser Geolocation API",
+      "Search weather by city name with friendly error handling",
       "5-timepoint forecast with accurate local time conversion",
       "React Query caching for performance and smoother UX",
-      "Fully responsive UI built with Tailwind",
+      "Fully responsive Tailwind UI",
     ],
     repoUrl: "https://github.com/soksreng/weather-forecast-react",
-    liveUrl: "#",
     media: [
       {
         src: "/images/weather.png",
@@ -328,23 +258,8 @@ export const projects: ProjectItem[] = [
         title: "Forecast & data handling",
         body: [
           "Fetches forecast data from OpenWeatherMap and displays 5 upcoming timepoints.",
-          "Converts forecast timestamps into the city’s local time for accuracy.",
+          "Converts forecast timestamps into the city's local time for accuracy.",
           "Uses React Query caching to reduce repeated API calls and improve speed.",
-        ],
-      },
-      {
-        title: "Frontend & UX",
-        body: [
-          "Responsive layout that works well on mobile and desktop.",
-          "Clean Tailwind UI with reusable components (WeatherCard, Forecast).",
-          "Simple hooks-based structure for geolocation and API fetching.",
-        ],
-      },
-      {
-        title: "Setup notes",
-        body: [
-          "Uses a Vite environment variable: VITE_API_KEY for the OpenWeatherMap API key.",
-          "Local dev runs with npm run dev on http://localhost:5173.",
         ],
       },
     ],
@@ -355,19 +270,16 @@ export const projects: ProjectItem[] = [
     name: "Zippy Used Autos",
     tagline: "PHP MVC used-car inventory app with filters + full admin CRUD",
     description:
-      "A full-featured PHP MVC application for managing a used car inventory. Includes a public-facing vehicle listing with filtering and sorting, plus an admin backend for CRUD operations on vehicles and related data (makes, types, classes). Styled with Tailwind CSS and built to practice clean MVC structure and database-driven workflows.",
+      "A full-featured PHP MVC application for managing a used car inventory. Includes a public-facing vehicle listing with filtering and sorting, plus an admin backend for CRUD operations on vehicles and related data. Built to practice clean MVC structure and database-driven workflows.",
     timeline: "2025",
-    stack: ["PHP", "MySQL", "MVC Pattern", "Tailwind CSS", "XAMPP/Apache"],
+    stack: ["PHP", "MySQL", "MVC Pattern", "Tailwind CSS", "Apache"],
     highlights: [
       "Public vehicle listing with filter by Make/Type/Class",
-      "Sorting by price or year (default sorted by price)",
+      "Sorting by price or year",
       "Admin backend for CRUD: vehicles, makes, types, classes",
       "MVC structure with separate controllers, models, and views",
-      "Success banners + user-friendly feedback after actions",
-      "Tailwind-based responsive UI",
     ],
-    repoUrl: "https://github.com/soksreng/zippy-used-autos.git",
-    liveUrl: "#",
+    repoUrl: "https://github.com/soksreng/zippy-used-autos",
     media: [
       {
         src: "/images/car.png",
@@ -395,23 +307,50 @@ export const projects: ProjectItem[] = [
           "Admin panel under /admin for managing inventory.",
           "Add and delete vehicles with confirmation feedback.",
           "Manage reference tables: Makes, Types, and Classes.",
-          "Green success banners after add/delete actions to improve UX.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "blog-application",
+    name: "Blog Application",
+    tagline: "PHP blog with authentication, categories, and admin CRUD",
+    description:
+      "A full-stack PHP blog application where users browse posts, search content, filter by category, and authenticate through a session-based login system. Built to practice backend fundamentals: routing, CRUD operations, and MySQL integration without a framework.",
+    timeline: "2024",
+    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"],
+    highlights: [
+      "Session-based authentication (sign up, sign in, logout)",
+      "Search and category-based post filtering",
+      "Admin dashboard with full CRUD for posts, users, and categories",
+      "Reusable layout components using PHP includes",
+    ],
+    repoUrl: "https://github.com/soksreng/Blog-application",
+    media: [
+      { src: "/images/blog.png", alt: "Home Page" },
+      { src: "/images/blog_signup.png", alt: "Sign Up & Sign In" },
+      { src: "/images/blog_1.png", alt: "Manage Categories" },
+      { src: "/images/blog_user.png", alt: "Manage Users" },
+      { src: "/images/blog_user1.png", alt: "Add User" },
+      { src: "/images/blog_post.png", alt: "Add Post" },
+    ],
+    sections: [
+      {
+        title: "User features",
+        body: [
+          "View all blog posts on the homepage.",
+          "Search posts by keyword and filter by category.",
+          "Read full blog posts with detailed content pages.",
+          "Sign up and sign in using session-based authentication.",
         ],
       },
       {
-        title: "Architecture & structure",
+        title: "Admin functionality",
         body: [
-          "Organized using MVC: controllers handle logic, models handle DB queries, views handle UI.",
-          "Centralized database connection in model/database.php.",
-          "Modular code structure to keep features separated and maintainable.",
-        ],
-      },
-      {
-        title: "Setup notes",
-        body: [
-          "Runs locally on Apache (XAMPP/MAMP/Laragon).",
-          "Uses a MySQL database named zippyusedautos with vehicles, makes, types, and classes tables.",
-          "Tailwind can be built via CLI to generate css/tailwind.css (optional).",
+          "Create, edit, and delete blog posts.",
+          "Manage users and blog categories.",
+          "Simple admin dashboard for content management.",
         ],
       },
     ],

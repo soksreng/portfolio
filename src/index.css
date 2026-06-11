@@ -6,44 +6,61 @@ html {
   scroll-behavior: smooth;
 }
 
-/* nicer selection */
-::selection {
-  background: rgba(255, 255, 255, 0.18);
+body {
+  @apply bg-base text-slate-300 antialiased;
 }
 
-/* reduce motion for users who prefer it */
+::selection {
+  background: rgba(45, 212, 191, 0.3);
+  color: #f8fafc;
+}
+
+/* slim accent scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05080f;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 8px;
+  border: 2px solid #05080f;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.4);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 }
 
-/* --- extra glow + shine (for  name / intro) --- */
-@keyframes nameShine {
-  0% {
-    background-position: 0% 50%;
-    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
-  }
-  50% {
-    background-position: 100% 50%;
-    filter: drop-shadow(0 0 18px rgba(255, 255, 255, 0.12));
-  }
-  100% {
-    background-position: 0% 50%;
-    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
-  }
-}
-
-.name-shine {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.75),
-    rgba(255, 255, 255, 1),
-    rgba(255, 255, 255, 0.7)
-  );
-  background-size: 200% 200%;
+/* gradient headline text */
+.text-gradient {
+  background: linear-gradient(120deg, #5eead4 0%, #22d3ee 45%, #818cf8 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: nameShine 3.2s ease-in-out infinite;
+}
+
+/* faint blueprint grid, fading out toward the bottom */
+.grid-bg {
+  background-image: linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 65% at 50% 0%, black 55%, transparent 100%);
+}
+
+/* card with accent border glow on hover */
+.card {
+  @apply rounded-2xl border border-white/10 bg-surface/80;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  border-color: rgba(45, 212, 191, 0.3);
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.12),
+    0 16px 48px -16px rgba(0, 0, 0, 0.6);
 }
